@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malik Business Manager</title>
+  <style>
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #172033;
+  --muted: #667085;
+  --border: #e3e8ef;
+  --primary: #b42318;
+  --primary-dark: #8f1c14;
+  --nav: #121826;
+  --nav-muted: #9da6b7;
+  --success: #087a55;
+  --danger: #b42318;
+  --warning: #b54708;
+  --shadow: 0 7px 24px rgba(16, 24, 40, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select { font: inherit; }
+
+.app-shell { min-height: 100vh; }
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  background: var(--nav);
+  color: #fff;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 28px;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--primary);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.brand h1 { margin: 0; font-size: 18px; }
+.brand p { margin: 3px 0 0; color: var(--nav-muted); font-size: 12px; }
+
+nav { display: grid; gap: 6px; }
+
+.nav-link {
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--nav-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,.09);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 8px 0;
+  color: var(--nav-muted);
+}
+
+.main-content {
+  min-height: 100vh;
+  margin-left: 260px;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar h2 { margin: 0; font-size: 28px; }
+.topbar p { margin: 4px 0 0; color: var(--muted); }
+
+.mobile-menu {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card, .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card { padding: 20px; }
+.card span { display: block; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+.card strong { font-size: 23px; }
+
+.panel {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h3 { margin: 0; font-size: 18px; }
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.form-grid.one-column { grid-template-columns: 1fr; }
+.form-grid label { display: grid; gap: 7px; color: #344054; font-size: 13px; font-weight: 600; }
+.form-grid .wide { grid-column: 1 / -1; }
+
+input, select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cfd6e1;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(180,35,24,.10);
+}
+
+.form-actions, .toolbar, .backup-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-dark); }
+.btn.secondary { background: #eef1f5; color: #344054; }
+.btn.danger { background: #fee4e2; color: var(--danger); }
+
+.btn.small {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.table-wrap { width: 100%; overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th, td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: var(--surface-2);
+  color: #475467;
+  font-weight: 700;
+}
+
+td.notes-cell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-row td {
+  padding: 30px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.summary-strip {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin: -3px 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: #475467;
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.Paid, .badge.Income, .badge.Debtor { color: var(--success); background: #dcfae6; }
+.badge.Pending, .badge.Expense, .badge.Creditor { color: var(--warning); background: #fef0c7; }
+.badge.Partially-Paid { color: #175cd3; background: #dbeafe; }
+
+.amount-positive { color: var(--success); font-weight: 700; }
+.amount-negative { color: var(--danger); font-weight: 700; }
+
+.backup-panel { max-width: 760px; }
+.backup-panel p { color: var(--muted); }
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  max-width: 360px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #101828;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: .2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-two { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; padding: 18px; }
+  .mobile-menu { display: block; }
+  .cards, .form-grid { grid-template-columns: 1fr; }
+  .responsive-heading { align-items: flex-start; flex-direction: column; }
+  .toolbar { width: 100%; }
+  .toolbar input, .toolbar select { flex: 1 1 180px; }
+  .topbar h2 { font-size: 23px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MG</div>
+        <div>
+          <h1>Malik Business</h1>
+          <p>Management System</p>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <button class="nav-link active" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="inventory">Inventory</button>
+        <button class="nav-link" data-page="daybook">Daybook</button>
+        <button class="nav-link" data-page="parties">Creditors & Debtors</button>
+        <button class="nav-link" data-page="sales">Sales Ledger</button>
+        <button class="nav-link" data-page="backup">Backup & Restore</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>Data is saved in this browser.</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="todayText"></p>
+        </div>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="cards">
+          <article class="card">
+            <span>Inventory Weight</span>
+            <strong id="dashInventoryWeight">0.00 kg</strong>
+          </article>
+          <article class="card">
+            <span>Inventory Value</span>
+            <strong id="dashInventoryValue">AED 0.00</strong>
+          </article>
+          <article class="card">
+            <span>Total Sales</span>
+            <strong id="dashSales">AED 0.00</strong>
+          </article>
+          <article class="card">
+            <span>Cash Balance</span>
+            <strong id="dashCash">AED 0.00</strong>
+          </article>
+          <article class="card">
+            <span>Debtors</span>
+            <strong id="dashDebtors">AED 0.00</strong>
+          </article>
+          <article class="card">
+            <span>Creditors</span>
+            <strong id="dashCreditors">AED 0.00</strong>
+          </article>
+        </div>
+
+        <div class="grid-two">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Recent Sales</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Company</th><th>Item</th><th>Amount</th></tr>
+                </thead>
+                <tbody id="recentSalesBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Recent Daybook Entries</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr>
+                </thead>
+                <tbody id="recentDaybookBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="inventory" class="page">
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Add Inventory</h3>
+          </div>
+          <form id="inventoryForm" class="form-grid">
+            <input type="hidden" id="inventoryId" />
+            <label>Date
+              <input type="date" id="inventoryDate" required />
+            </label>
+            <label>Item Name
+              <input list="itemSuggestions" id="inventoryName" placeholder="HMS, LMS, Copper..." required />
+              <datalist id="itemSuggestions">
+                <option value="HMS"></option>
+                <option value="LMS"></option>
+                <option value="Clean Copper"></option>
+                <option value="Copper Cable"></option>
+                <option value="Aluminium"></option>
+                <option value="Brass"></option>
+                <option value="Stainless Steel"></option>
+              </datalist>
+            </label>
+            <label>Weight (kg)
+              <input type="number" id="inventoryWeight" min="0" step="0.01" required />
+            </label>
+            <label>Rate / kg
+              <input type="number" id="inventoryRate" min="0" step="0.01" />
+            </label>
+            <label>Amount (AED)
+              <input type="number" id="inventoryAmount" min="0" step="0.01" required />
+            </label>
+            <label class="wide">Notes
+              <input type="text" id="inventoryNotes" placeholder="Supplier, location, remarks..." />
+            </label>
+            <div class="form-actions wide">
+              <button type="submit" class="btn primary">Save Inventory</button>
+              <button type="button" class="btn secondary" id="inventoryCancel">Cancel Edit</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading responsive-heading">
+            <h3>Inventory List</h3>
+            <div class="toolbar">
+              <input type="search" id="inventorySearch" placeholder="Search item..." />
+              <button class="btn secondary" id="inventoryCsv">Export CSV</button>
+            </div>
+          </div>
+          <div class="summary-strip">
+            <span>Total Weight: <strong id="inventoryTotalWeight">0.00 kg</strong></span>
+            <span>Total Value: <strong id="inventoryTotalValue">AED 0.00</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Item</th><th>Weight</th><th>Rate</th><th>Amount</th><th>Notes</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="daybook" class="page">
+        <article class="panel">
+          <div class="panel-heading"><h3>Add Daybook Entry</h3></div>
+          <form id="daybookForm" class="form-grid">
+            <input type="hidden" id="daybookId" />
+            <label>Date
+              <input type="date" id="daybookDate" required />
+            </label>
+            <label>Account
+              <select id="daybookAccount" required>
+                <option value="Cash">Cash</option>
+                <option value="Bank">Bank</option>
+              </select>
+            </label>
+            <label>Type
+              <select id="daybookType" required>
+                <option value="Income">Income / Receipt</option>
+                <option value="Expense">Expense / Payment</option>
+              </select>
+            </label>
+            <label>Category
+              <input type="text" id="daybookCategory" placeholder="Fuel, Sale, Salary..." required />
+            </label>
+            <label>Amount (AED)
+              <input type="number" id="daybookAmount" min="0.01" step="0.01" required />
+            </label>
+            <label class="wide">Description
+              <input type="text" id="daybookDescription" placeholder="Transaction details" required />
+            </label>
+            <div class="form-actions wide">
+              <button type="submit" class="btn primary">Save Entry</button>
+              <button type="button" class="btn secondary" id="daybookCancel">Cancel Edit</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading responsive-heading">
+            <h3>Daily Balance Sheet</h3>
+            <div class="toolbar">
+              <input type="date" id="daybookFilterDate" />
+              <button class="btn secondary" id="daybookClearFilter">Show All</button>
+              <button class="btn secondary" id="daybookCsv">Export CSV</button>
+            </div>
+          </div>
+          <div class="summary-strip">
+            <span>Income: <strong id="daybookIncome">AED 0.00</strong></span>
+            <span>Expense: <strong id="daybookExpense">AED 0.00</strong></span>
+            <span>Balance: <strong id="daybookBalance">AED 0.00</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Account</th><th>Category</th><th>Description</th><th>Income</th><th>Expense</th><th>Running Balance</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="daybookBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="parties" class="page">
+        <div class="grid-two">
+          <article class="panel">
+            <div class="panel-heading"><h3>Add Creditor / Debtor</h3></div>
+            <form id="partyForm" class="form-grid one-column">
+              <input type="hidden" id="partyId" />
+              <label>Type
+                <select id="partyType" required>
+                  <option value="Debtor">Debtor (Customer owes us)</option>
+                  <option value="Creditor">Creditor (We owe supplier)</option>
+                </select>
+              </label>
+              <label>Company / Person Name
+                <input type="text" id="partyName" required />
+              </label>
+              <label>Phone
+                <input type="text" id="partyPhone" />
+              </label>
+              <label>Opening Balance (AED)
+                <input type="number" id="partyOpening" min="0" step="0.01" value="0" required />
+              </label>
+              <label>Notes
+                <input type="text" id="partyNotes" />
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Save Party</button>
+                <button type="button" class="btn secondary" id="partyCancel">Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading"><h3>Add Party Transaction</h3></div>
+            <form id="partyTransactionForm" class="form-grid one-column">
+              <label>Party
+                <select id="transactionParty" required></select>
+              </label>
+              <label>Date
+                <input type="date" id="transactionDate" required />
+              </label>
+              <label>Transaction
+                <select id="transactionKind" required>
+                  <option value="Increase">Add Amount Due</option>
+                  <option value="Payment">Record Payment</option>
+                </select>
+              </label>
+              <label>Amount (AED)
+                <input type="number" id="transactionAmount" min="0.01" step="0.01" required />
+              </label>
+              <label>Description
+                <input type="text" id="transactionDescription" placeholder="Invoice number / payment details" required />
+              </label>
+              <button type="submit" class="btn primary">Save Transaction</button>
+            </form>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading responsive-heading">
+            <h3>Party Balances</h3>
+            <div class="toolbar">
+              <select id="partyTypeFilter">
+                <option value="">All</option>
+                <option value="Debtor">Debtors</option>
+                <option value="Creditor">Creditors</option>
+              </select>
+              <input type="search" id="partySearch" placeholder="Search party..." />
+            </div>
+          </div>
+          <div class="summary-strip">
+            <span>Total Debtors: <strong id="partyDebtorTotal">AED 0.00</strong></span>
+            <span>Total Creditors: <strong id="partyCreditorTotal">AED 0.00</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Type</th><th>Name</th><th>Phone</th><th>Opening</th><th>Current Balance</th><th>Notes</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="partyBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading responsive-heading">
+            <h3>Selected Party Ledger</h3>
+            <select id="ledgerPartyFilter"></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Description</th><th>Increase</th><th>Payment</th><th>Balance</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="partyLedgerBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="sales" class="page">
+        <article class="panel">
+          <div class="panel-heading"><h3>Add Sale</h3></div>
+          <form id="salesForm" class="form-grid">
+            <input type="hidden" id="salesId" />
+            <label>Date
+              <input type="date" id="salesDate" required />
+            </label>
+            <label>Company Name
+              <input type="text" id="salesCompany" required />
+            </label>
+            <label>Item
+              <input list="itemSuggestions" id="salesItem" required />
+            </label>
+            <label>Weight (kg)
+              <input type="number" id="salesWeight" min="0" step="0.01" required />
+            </label>
+            <label>Rate / kg
+              <input type="number" id="salesRate" min="0" step="0.01" />
+            </label>
+            <label>Amount (AED)
+              <input type="number" id="salesAmount" min="0" step="0.01" required />
+            </label>
+            <label>Payment Status
+              <select id="salesStatus" required>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Partially Paid">Partially Paid</option>
+              </select>
+            </label>
+            <label class="wide">Notes
+              <input type="text" id="salesNotes" placeholder="Invoice, vehicle, weighbridge..." />
+            </label>
+            <div class="form-actions wide">
+              <button type="submit" class="btn primary">Save Sale</button>
+              <button type="button" class="btn secondary" id="salesCancel">Cancel Edit</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading responsive-heading">
+            <h3>Sales Ledger</h3>
+            <div class="toolbar">
+              <input type="search" id="salesSearch" placeholder="Search company or item..." />
+              <button class="btn secondary" id="salesCsv">Export CSV</button>
+            </div>
+          </div>
+          <div class="summary-strip">
+            <span>Total Weight: <strong id="salesTotalWeight">0.00 kg</strong></span>
+            <span>Total Sales: <strong id="salesTotalAmount">AED 0.00</strong></span>
+            <span>Pending Sales: <strong id="salesPendingAmount">AED 0.00</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Company</th><th>Item</th><th>Weight</th><th>Rate</th><th>Amount</th><th>Status</th><th>Notes</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="salesBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="backup" class="page">
+        <article class="panel backup-panel">
+          <div class="panel-heading"><h3>Backup Your Data</h3></div>
+          <p>Download a full backup before changing browser or computer.</p>
+          <div class="backup-actions">
+            <button class="btn primary" id="downloadBackup">Download Backup</button>
+            <label class="btn secondary file-button">
+              Restore Backup
+              <input type="file" id="restoreBackup" accept=".json,application/json" hidden />
+            </label>
+            <button class="btn danger" id="clearAllData">Clear All Data</button>
+          </div>
+        </article>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+  </div>
+
+  <script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "malikBusinessManagerV1";
+  const money = new Intl.NumberFormat("en-AE", {
+    style: "currency",
+    currency: "AED",
+    minimumFractionDigits: 2
+  });
+  const number = new Intl.NumberFormat("en-AE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  const defaultData = {
+    inventory: [],
+    daybook: [],
+    parties: [],
+    partyTransactions: [],
+    sales: []
+  };
+
+  let data = loadData();
+
+  const $ = (id) => document.getElementById(id);
+  const uid = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const today = () => new Date().toISOString().slice(0, 10);
+  const num = (value) => Number(value) || 0;
+  const escapeHtml = (value = "") =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[char]));
+
+  function loadData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved ? { ...defaultData, ...saved } : structuredClone(defaultData);
+    } catch {
+      return structuredClone(defaultData);
+    }
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    renderAll();
+  }
+
+  function showToast(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  function setDefaultDates() {
+    ["inventoryDate", "daybookDate", "transactionDate", "salesDate"].forEach((id) => {
+      if (!$(id).value) $(id).value = today();
+    });
+  }
+
+  function setupNavigation() {
+    document.querySelectorAll(".nav-link").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach((page) => page.classList.remove("active"));
+        button.classList.add("active");
+        $(button.dataset.page).classList.add("active");
+        $("pageTitle").textContent = button.textContent;
+        document.querySelector(".sidebar").classList.remove("open");
+      });
+    });
+
+    $("mobileMenu").addEventListener("click", () => {
+      document.querySelector(".sidebar").classList.toggle("open");
+    });
+  }
+
+  function setupAutoCalculations() {
+    [["inventoryWeight", "inventoryRate", "inventoryAmount"], ["salesWeight", "salesRate", "salesAmount"]]
+      .forEach(([weightId, rateId, amountId]) => {
+        [$(weightId), $(rateId)].forEach((input) => input.addEventListener("input", () => {
+          const weight = num($(weightId).value);
+          const rate = num($(rateId).value);
+          if (weight > 0 && rate > 0) $(amountId).value = (weight * rate).toFixed(2);
+        }));
+      });
+  }
+
+  function sortByDateDesc(list) {
+    return [...list].sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)));
+  }
+
+  function partyBalance(partyId) {
+    const party = data.parties.find((p) => p.id === partyId);
+    if (!party) return 0;
+    const tx = data.partyTransactions.filter((t) => t.partyId === partyId);
+    return num(party.openingBalance)
+      + tx.filter((t) => t.kind === "Increase").reduce((sum, t) => sum + num(t.amount), 0)
+      - tx.filter((t) => t.kind === "Payment").reduce((sum, t) => sum + num(t.amount), 0);
+  }
+
+  function renderDashboard() {
+    const inventoryWeight = data.inventory.reduce((s, x) => s + num(x.weight), 0);
+    const inventoryValue = data.inventory.reduce((s, x) => s + num(x.amount), 0);
+    const sales = data.sales.reduce((s, x) => s + num(x.amount), 0);
+    const cash = data.daybook.reduce((s, x) => s + (x.type === "Income" ? num(x.amount) : -num(x.amount)), 0);
+    const debtors = data.parties.filter((p) => p.type === "Debtor").reduce((s, p) => s + Math.max(0, partyBalance(p.id)), 0);
+    const creditors = data.parties.filter((p) => p.type === "Creditor").reduce((s, p) => s + Math.max(0, partyBalance(p.id)), 0);
+
+    $("dashInventoryWeight").textContent = `${number.format(inventoryWeight)} kg`;
+    $("dashInventoryValue").textContent = money.format(inventoryValue);
+    $("dashSales").textContent = money.format(sales);
+    $("dashCash").textContent = money.format(cash);
+    $("dashDebtors").textContent = money.format(debtors);
+    $("dashCreditors").textContent = money.format(creditors);
+
+    const recentSales = sortByDateDesc(data.sales).slice(0, 5);
+    $("recentSalesBody").innerHTML = recentSales.length ? recentSales.map((x) => `
+      <tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.company)}</td><td>${escapeHtml(x.item)}</td><td>${money.format(num(x.amount))}</td></tr>
+    `).join("") : emptyRow(4, "No sales entered yet.");
+
+    const recentDaybook = sortByDateDesc(data.daybook).slice(0, 5);
+    $("recentDaybookBody").innerHTML = recentDaybook.length ? recentDaybook.map((x) => `
+      <tr><td>${escapeHtml(x.date)}</td><td>${escapeHtml(x.description)}</td><td><span class="badge ${x.type}">${escapeHtml(x.type)}</span></td><td>${money.format(num(x.amount))}</td></tr>
+    `).join("") : emptyRow(4, "No daybook entries yet.");
+  }
+
+  function emptyRow(cols, text) {
+    return `<tr class="empty-row"><td colspan="${cols}">${escapeHtml(text)}</td></tr>`;
+  }
+
+  function setupInventory() {
+    $("inventoryForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const record = {
+        id: $("inventoryId").value || uid(),
+        date: $("inventoryDate").value,
+        name: $("inventoryName").value.trim(),
+        weight: num($("inventoryWeight").value),
+        rate: num($("inventoryRate").value),
+        amount: num($("inventoryAmount").value),
+        notes: $("inventoryNotes").value.trim()
+      };
+      const index = data.inventory.findIndex((x) => x.id === record.id);
+      if (index >= 0) data.inventory[index] = record;
+      else data.inventory.push(record);
+      resetInventoryForm();
+      saveData();
+      showToast("Inventory saved.");
+    });
+
+    $("inventoryCancel").addEventListener("click", resetInventoryForm);
+    $("inventorySearch").addEventListener("input", renderInventory);
+    $("inventoryCsv").addEventListener("click", () => exportCsv("inventory.csv", [
+      ["Date", "Item", "Weight (kg)", "Rate / kg", "Amount (AED)", "Notes"],
+      ...sortByDateDesc(data.inventory).map((x) => [x.date, x.name, x.weight, x.rate, x.amount, x.notes])
+    ]));
+  }
+
+  function resetInventoryForm() {
+    $("inventoryForm").reset();
+    $("inventoryId").value = "";
+    $("inventoryDate").value = today();
+  }
+
+  function editInventory(id) {
+    const x = data.inventory.find((r) => r.id === id);
+    if (!x) return;
+    $("inventoryId").value = x.id;
+    $("inventoryDate").value = x.date;
+    $("inventoryName").value = x.name;
+    $("inventoryWeight").value = x.weight;
+    $("inventoryRate").value = x.rate;
+    $("inventoryAmount").value = x.amount;
+    $("inventoryNotes").value = x.notes;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderInventory() {
+    const query = $("inventorySearch").value.trim().toLowerCase();
+    const list = sortByDateDesc(data.inventory).filter((x) =>
+      [x.name, x.notes, x.date].some((v) => String(v).toLowerCase().includes(query))
+    );
+    $("inventoryBody").innerHTML = list.length ? list.map((x) => `
+      <tr>
+        <td>${escapeHtml(x.date)}</td>
+        <td>${escapeHtml(x.name)}</td>
+        <td>${number.format(num(x.weight))} kg</td>
+        <td>${money.format(num(x.rate))}</td>
+        <td>${money.format(num(x.amount))}</td>
+        <td class="notes-cell" title="${escapeHtml(x.notes)}">${escapeHtml(x.notes || "-")}</td>
+        <td>
+          <button class="btn small secondary" data-action="edit-inventory" data-id="${x.id}">Edit</button>
+          <button class="btn small danger" data-action="delete-inventory" data-id="${x.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("") : emptyRow(7, "No inventory records found.");
+
+    $("inventoryTotalWeight").textContent = `${number.format(list.reduce((s, x) => s + num(x.weight), 0))} kg`;
+    $("inventoryTotalValue").textContent = money.format(list.reduce((s, x) => s + num(x.amount), 0));
+  }
+
+  function setupDaybook() {
+    $("daybookForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const record = {
+        id: $("daybookId").value || uid(),
+        date: $("daybookDate").value,
+        account: $("daybookAccount").value,
+        type: $("daybookType").value,
+        category: $("daybookCategory").value.trim(),
+        amount: num($("daybookAmount").value),
+        description: $("daybookDescription").value.trim()
+      };
+      const index = data.daybook.findIndex((x) => x.id === record.id);
+      if (index >= 0) data.daybook[index] = record;
+      else data.daybook.push(record);
+      resetDaybookForm();
+      saveData();
+      showToast("Daybook entry saved.");
+    });
+
+    $("daybookCancel").addEventListener("click", resetDaybookForm);
+    $("daybookFilterDate").addEventListener("change", renderDaybook);
+    $("daybookClearFilter").addEventListener("click", () => {
+      $("daybookFilterDate").value = "";
+      renderDaybook();
+    });
+    $("daybookCsv").addEventListener("click", () => exportCsv("daybook.csv", [
+      ["Date", "Account", "Type", "Category", "Description", "Amount (AED)"],
+      ...sortByDateDesc(data.daybook).map((x) => [x.date, x.account, x.type, x.category, x.description, x.amount])
+    ]));
+  }
+
+  function resetDaybookForm() {
+    $("daybookForm").reset();
+    $("daybookId").value = "";
+    $("daybookDate").value = today();
+  }
+
+  function editDaybook(id) {
+    const x = data.daybook.find((r) => r.id === id);
+    if (!x) return;
+    $("daybookId").value = x.id;
+    $("daybookDate").value = x.date;
+    $("daybookAccount").value = x.account;
+    $("daybookType").value = x.type;
+    $("daybookCategory").value = x.category;
+    $("daybookAmount").value = x.amount;
+    $("daybookDescription").value = x.description;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderDaybook() {
+    const filterDate = $("daybookFilterDate").value;
+    const chronological = [...data.daybook].sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
+    let running = 0;
+    const withBalance = chronological.map((x) => {
+      running += x.type === "Income" ? num(x.amount) : -num(x.amount);
+      return { ...x, running };
+    });
+    const list = withBalance.filter((x) => !filterDate || x.date === filterDate);
+
+    $("daybookBody").innerHTML = list.length ? [...list].reverse().map((x) => `
+      <tr>
+        <td>${escapeHtml(x.date)}</td>
+        <td>${escapeHtml(x.account)}</td>
+        <td>${escapeHtml(x.category)}</td>
+        <td class="notes-cell" title="${escapeHtml(x.description)}">${escapeHtml(x.description)}</td>
+        <td class="amount-positive">${x.type === "Income" ? money.format(num(x.amount)) : "-"}</td>
+        <td class="amount-negative">${x.type === "Expense" ? money.format(num(x.amount)) : "-"}</td>
+        <td class="${x.running >= 0 ? "amount-positive" : "amount-negative"}">${money.format(x.running)}</td>
+        <td>
+          <button class="btn small secondary" data-action="edit-daybook" data-id="${x.id}">Edit</button>
+          <button class="btn small danger" data-action="delete-daybook" data-id="${x.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("") : emptyRow(8, "No daybook entries found.");
+
+    const income = list.filter((x) => x.type === "Income").reduce((s, x) => s + num(x.amount), 0);
+    const expense = list.filter((x) => x.type === "Expense").reduce((s, x) => s + num(x.amount), 0);
+    $("daybookIncome").textContent = money.format(income);
+    $("daybookExpense").textContent = money.format(expense);
+    $("daybookBalance").textContent = money.format(income - expense);
+  }
+
+  function setupParties() {
+    $("partyForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const record = {
+        id: $("partyId").value || uid(),
+        type: $("partyType").value,
+        name: $("partyName").value.trim(),
+        phone: $("partyPhone").value.trim(),
+        openingBalance: num($("partyOpening").value),
+        notes: $("partyNotes").value.trim()
+      };
+      const index = data.parties.findIndex((x) => x.id === record.id);
+      if (index >= 0) data.parties[index] = record;
+      else data.parties.push(record);
+      resetPartyForm();
+      saveData();
+      showToast("Party saved.");
+    });
+
+    $("partyCancel").addEventListener("click", resetPartyForm);
+    $("partySearch").addEventListener("input", renderParties);
+    $("partyTypeFilter").addEventListener("change", renderParties);
+    $("ledgerPartyFilter").addEventListener("change", renderPartyLedger);
+
+    $("partyTransactionForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!$("transactionParty").value) {
+        showToast("Please add a creditor or debtor first.");
+        return;
+      }
+      data.partyTransactions.push({
+        id: uid(),
+        partyId: $("transactionParty").value,
+        date: $("transactionDate").value,
+        kind: $("transactionKind").value,
+        amount: num($("transactionAmount").value),
+        description: $("transactionDescription").value.trim()
+      });
+      $("partyTransactionForm").reset();
+      $("transactionDate").value = today();
+      saveData();
+      showToast("Party transaction saved.");
+    });
+  }
+
+  function resetPartyForm() {
+    $("partyForm").reset();
+    $("partyId").value = "";
+    $("partyOpening").value = "0";
+  }
+
+  function editParty(id) {
+    const x = data.parties.find((r) => r.id === id);
+    if (!x) return;
+    $("partyId").value = x.id;
+    $("partyType").value = x.type;
+    $("partyName").value = x.name;
+    $("partyPhone").value = x.phone;
+    $("partyOpening").value = x.openingBalance;
+    $("partyNotes").value = x.notes;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function populatePartySelectors() {
+    const sorted = [...data.parties].sort((a, b) => a.name.localeCompare(b.name));
+    const currentTransaction = $("transactionParty").value;
+    const currentLedger = $("ledgerPartyFilter").value;
+    const options = sorted.map((p) => `<option value="${p.id}">${escapeHtml(p.name)} — ${p.type}</option>`).join("");
+
+    $("transactionParty").innerHTML = sorted.length ? options : `<option value="">No parties added</option>`;
+    $("ledgerPartyFilter").innerHTML = `<option value="">Select a party</option>${options}`;
+
+    if (sorted.some((p) => p.id === currentTransaction)) $("transactionParty").value = currentTransaction;
+    if (sorted.some((p) => p.id === currentLedger)) $("ledgerPartyFilter").value = currentLedger;
+  }
+
+  function renderParties() {
+    populatePartySelectors();
+    const query = $("partySearch").value.trim().toLowerCase();
+    const type = $("partyTypeFilter").value;
+    const list = [...data.parties]
+      .filter((p) => (!type || p.type === type) && [p.name, p.phone, p.notes].some((v) => String(v).toLowerCase().includes(query)))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    $("partyBody").innerHTML = list.length ? list.map((p) => `
+      <tr>
+        <td><span class="badge ${p.type}">${p.type}</span></td>
+        <td>${escapeHtml(p.name)}</td>
+        <td>${escapeHtml(p.phone || "-")}</td>
+        <td>${money.format(num(p.openingBalance))}</td>
+        <td><strong>${money.format(partyBalance(p.id))}</strong></td>
+        <td class="notes-cell" title="${escapeHtml(p.notes)}">${escapeHtml(p.notes || "-")}</td>
+        <td>
+          <button class="btn small secondary" data-action="view-party" data-id="${p.id}">Ledger</button>
+          <button class="btn small secondary" data-action="edit-party" data-id="${p.id}">Edit</button>
+          <button class="btn small danger" data-action="delete-party" data-id="${p.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("") : emptyRow(7, "No creditor or debtor records found.");
+
+    $("partyDebtorTotal").textContent = money.format(
+      data.parties.filter((p) => p.type === "Debtor").reduce((s, p) => s + Math.max(0, partyBalance(p.id)), 0)
+    );
+    $("partyCreditorTotal").textContent = money.format(
+      data.parties.filter((p) => p.type === "Creditor").reduce((s, p) => s + Math.max(0, partyBalance(p.id)), 0)
+    );
+    renderPartyLedger();
+  }
+
+  function renderPartyLedger() {
+    const partyId = $("ledgerPartyFilter").value;
+    const party = data.parties.find((p) => p.id === partyId);
+    if (!party) {
+      $("partyLedgerBody").innerHTML = emptyRow(6, "Select a party to view its ledger.");
+      return;
+    }
+
+    const list = data.partyTransactions
+      .filter((x) => x.partyId === partyId)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
+
+    let running = num(party.openingBalance);
+    const rows = [{
+      id: "",
+      date: "-",
+      description: "Opening Balance",
+      kind: "Increase",
+      amount: num(party.openingBalance),
+      running
+    }];
+
+    list.forEach((x) => {
+      running += x.kind === "Increase" ? num(x.amount) : -num(x.amount);
+      rows.push({ ...x, running });
+    });
+
+    $("partyLedgerBody").innerHTML = rows.map((x) => `
+      <tr>
+        <td>${escapeHtml(x.date)}</td>
+        <td>${escapeHtml(x.description)}</td>
+        <td>${x.kind === "Increase" ? money.format(num(x.amount)) : "-"}</td>
+        <td>${x.kind === "Payment" ? money.format(num(x.amount)) : "-"}</td>
+        <td><strong>${money.format(x.running)}</strong></td>
+        <td>${x.id ? `<button class="btn small danger" data-action="delete-party-transaction" data-id="${x.id}">Delete</button>` : "-"}</td>
+      </tr>
+    `).join("");
+  }
+
+  function setupSales() {
+    $("salesForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const record = {
+        id: $("salesId").value || uid(),
+        date: $("salesDate").value,
+        company: $("salesCompany").value.trim(),
+        item: $("salesItem").value.trim(),
+        weight: num($("salesWeight").value),
+        rate: num($("salesRate").value),
+        amount: num($("salesAmount").value),
+        status: $("salesStatus").value,
+        notes: $("salesNotes").value.trim()
+      };
+      const index = data.sales.findIndex((x) => x.id === record.id);
+      if (index >= 0) data.sales[index] = record;
+      else data.sales.push(record);
+      resetSalesForm();
+      saveData();
+      showToast("Sale saved.");
+    });
+
+    $("salesCancel").addEventListener("click", resetSalesForm);
+    $("salesSearch").addEventListener("input", renderSales);
+    $("salesCsv").addEventListener("click", () => exportCsv("sales-ledger.csv", [
+      ["Date", "Company", "Item", "Weight (kg)", "Rate / kg", "Amount (AED)", "Payment Status", "Notes"],
+      ...sortByDateDesc(data.sales).map((x) => [x.date, x.company, x.item, x.weight, x.rate, x.amount, x.status, x.notes])
+    ]));
+  }
+
+  function resetSalesForm() {
+    $("salesForm").reset();
+    $("salesId").value = "";
+    $("salesDate").value = today();
+  }
+
+  function editSale(id) {
+    const x = data.sales.find((r) => r.id === id);
+    if (!x) return;
+    $("salesId").value = x.id;
+    $("salesDate").value = x.date;
+    $("salesCompany").value = x.company;
+    $("salesItem").value = x.item;
+    $("salesWeight").value = x.weight;
+    $("salesRate").value = x.rate;
+    $("salesAmount").value = x.amount;
+    $("salesStatus").value = x.status;
+    $("salesNotes").value = x.notes;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderSales() {
+    const query = $("salesSearch").value.trim().toLowerCase();
+    const list = sortByDateDesc(data.sales).filter((x) =>
+      [x.company, x.item, x.status, x.notes, x.date].some((v) => String(v).toLowerCase().includes(query))
+    );
+
+    $("salesBody").innerHTML = list.length ? list.map((x) => `
+      <tr>
+        <td>${escapeHtml(x.date)}</td>
+        <td>${escapeHtml(x.company)}</td>
+        <td>${escapeHtml(x.item)}</td>
+        <td>${number.format(num(x.weight))} kg</td>
+        <td>${money.format(num(x.rate))}</td>
+        <td>${money.format(num(x.amount))}</td>
+        <td><span class="badge ${x.status.replaceAll(" ", "-")}">${escapeHtml(x.status)}</span></td>
+        <td class="notes-cell" title="${escapeHtml(x.notes)}">${escapeHtml(x.notes || "-")}</td>
+        <td>
+          <button class="btn small secondary" data-action="edit-sale" data-id="${x.id}">Edit</button>
+          <button class="btn small danger" data-action="delete-sale" data-id="${x.id}">Delete</button>
+        </td>
+      </tr>
+    `).join("") : emptyRow(9, "No sales records found.");
+
+    $("salesTotalWeight").textContent = `${number.format(list.reduce((s, x) => s + num(x.weight), 0))} kg`;
+    $("salesTotalAmount").textContent = money.format(list.reduce((s, x) => s + num(x.amount), 0));
+    $("salesPendingAmount").textContent = money.format(
+      list.filter((x) => x.status !== "Paid").reduce((s, x) => s + num(x.amount), 0)
+    );
+  }
+
+  function setupBackup() {
+    $("downloadBackup").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      downloadBlob(blob, `malik-business-backup-${today()}.json`);
+      showToast("Backup downloaded.");
+    });
+
+    $("restoreBackup").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const restored = JSON.parse(await file.text());
+        const required = ["inventory", "daybook", "parties", "partyTransactions", "sales"];
+        if (!required.every((key) => Array.isArray(restored[key]))) throw new Error("Invalid backup structure");
+        if (!confirm("Restore this backup? Current browser data will be replaced.")) return;
+        data = restored;
+        saveData();
+        showToast("Backup restored successfully.");
+      } catch {
+        alert("The selected file is not a valid Malik Business Manager backup.");
+      } finally {
+        event.target.value = "";
+      }
+    });
+
+    $("clearAllData").addEventListener("click", () => {
+      if (!confirm("Delete all inventory, daybook, party and sales data? This cannot be undone without a backup.")) return;
+      data = structuredClone(defaultData);
+      saveData();
+      showToast("All data cleared.");
+    });
+  }
+
+  function exportCsv(filename, rows) {
+    const csv = rows.map((row) => row.map((cell) => {
+      const text = String(cell ?? "");
+      return `"${text.replaceAll('"', '""')}"`;
+    }).join(",")).join("\n");
+    downloadBlob(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }), filename);
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function setupDelegatedActions() {
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const { action, id } = button.dataset;
+
+      const deleteRecord = (collection, message, afterDelete = () => {}) => {
+        if (!confirm(message)) return;
+        data[collection] = data[collection].filter((x) => x.id !== id);
+        afterDelete();
+        saveData();
+        showToast("Record deleted.");
+      };
+
+      if (action === "edit-inventory") editInventory(id);
+      if (action === "delete-inventory") deleteRecord("inventory", "Delete this inventory record?");
+      if (action === "edit-daybook") editDaybook(id);
+      if (action === "delete-daybook") deleteRecord("daybook", "Delete this daybook entry?");
+      if (action === "edit-party") editParty(id);
+      if (action === "view-party") {
+        $("ledgerPartyFilter").value = id;
+        renderPartyLedger();
+        $("ledgerPartyFilter").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (action === "delete-party") deleteRecord("parties", "Delete this party and all of its transactions?", () => {
+        data.partyTransactions = data.partyTransactions.filter((x) => x.partyId !== id);
+      });
+      if (action === "delete-party-transaction") deleteRecord("partyTransactions", "Delete this party transaction?");
+      if (action === "edit-sale") editSale(id);
+      if (action === "delete-sale") deleteRecord("sales", "Delete this sales record?");
+    });
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderInventory();
+    renderDaybook();
+    renderParties();
+    renderSales();
+    setDefaultDates();
+  }
+
+  function init() {
+    $("todayText").textContent = new Date().toLocaleDateString("en-AE", {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    });
+    setupNavigation();
+    setupAutoCalculations();
+    setupInventory();
+    setupDaybook();
+    setupParties();
+    setupSales();
+    setupBackup();
+    setupDelegatedActions();
+    renderAll();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
